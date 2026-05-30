@@ -161,12 +161,36 @@ const LoginPage: React.FC = () => {
 
             <div className="mt-8 pt-6 border-t border-slate-800/50 flex flex-col gap-4">
                 {activeTab === 'consultant' ? (
-                    <div className="text-center text-sm">
-                        <span className="text-slate-500">계정이 없으신가요? </span>
-                        <Link to="/signup" className="text-blue-500 font-bold hover:underline">
-                            회원가입 요청
-                        </Link>
-                    </div>
+                    <>
+                        <div className="bg-blue-900/10 p-4 rounded-2xl border border-blue-900/30 text-left">
+                            <p className="text-xs text-blue-400 font-bold mb-2 flex items-center gap-1"><Sparkles size={12}/> 전문가 데모 계정</p>
+                            <div className="flex flex-col gap-2">
+                                <button
+                                    type="button"
+                                    onClick={() => { setEmail('admin@rehab.com'); setPassword('1234'); }}
+                                    className="flex items-center justify-between p-2.5 bg-slate-950/50 hover:bg-slate-950 rounded-xl text-[11px] border border-slate-800 text-slate-300 hover:text-white transition-all text-left"
+                                >
+                                    <span>🛡️ <strong>시스템 관리자</strong> (admin@rehab.com)</span>
+                                    <span className="text-[10px] text-blue-400 font-bold bg-blue-950/50 px-2 py-0.5 rounded-md border border-blue-900/30">자동 입력</span>
+                                </button>
+                                <button
+                                    type="button"
+                                    onClick={() => { setEmail('kim@rehab.com'); setPassword('1234'); }}
+                                    className="flex items-center justify-between p-2.5 bg-slate-950/50 hover:bg-slate-950 rounded-xl text-[11px] border border-slate-800 text-slate-300 hover:text-white transition-all text-left"
+                                >
+                                    <span>💬 <strong>김상담 상담원</strong> (kim@rehab.com)</span>
+                                    <span className="text-[10px] text-blue-400 font-bold bg-blue-950/50 px-2 py-0.5 rounded-md border border-blue-900/30">자동 입력</span>
+                                </button>
+                            </div>
+                            <p className="text-[10px] text-slate-500 mt-2">비밀번호는 아무 문자나 입력하셔도 됩니다.</p>
+                        </div>
+                        <div className="text-center text-sm">
+                            <span className="text-slate-500">계정이 없으신가요? </span>
+                            <Link to="/signup" className="text-blue-500 font-bold hover:underline">
+                                회원가입 요청
+                            </Link>
+                        </div>
+                    </>
                 ) : (
                     <div className="bg-blue-900/10 p-4 rounded-2xl border border-blue-900/30">
                         <p className="text-xs text-blue-400 font-bold mb-1 flex items-center gap-1"><Sparkles size={12}/> 의뢰인 데모 계정</p>
